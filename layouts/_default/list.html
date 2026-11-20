@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="intro">{{ . }}</p>{{ end }}
+  </header>
+  {{ partial "entries.html" (dict "Pages" .RegularPages.ByDate.Reverse "Heading" "h2") }}
+{{ end }}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/journal.css" | relURL }}">
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="site-layout shell">
+    <header class="profile">
+      <a class="identity" href="{{ .Site.Home.RelPermalink }}">
+        <span class="monogram" aria-hidden="true">MS</span>
+        <span class="wordmark">{{ .Site.Title }}</span>
+      </a>
+      <p class="profile-description">Homelab notes and life outside tech.</p>
+      <nav aria-label="Main">
+        <a href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+        <a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="{{ if .IsSection }}page{{ else }}location{{ end }}"{{ end }}>Writing</a>
+        <a href="{{ .Site.Home.RelPermalink }}#about">About</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  <footer class="footer shell">
+    <span>© {{ now.Year }} {{ .Site.Title }}</span>
+    <nav aria-label="Elsewhere">
+      <a href="{{ .Site.Params.github }}">GitHub</a>
+      <a href="{{ .Site.Params.linkedin }}">LinkedIn</a>
+      {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+    </nav>
+  </footer>
+</body>
+</html>

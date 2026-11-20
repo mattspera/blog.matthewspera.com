@@ -1,0 +1,21 @@
+{{ define "main" }}
+<header class="hero">
+  <h1>Notes from the <em>lab.</em></h1>
+  <p class="intro">What I’m building, breaking and learning in my homelab, plus the occasional conference recap or story from away from the keyboard.</p>
+</header>
+<section id="writing" class="writing" aria-labelledby="writing-title">
+  <div class="section-head">
+    <h2 id="writing-title">Latest writing</h2>
+  </div>
+  {{ $posts := where .Site.RegularPages "Section" "posts" }}
+  {{ partial "entries.html" (dict "Pages" (first 5 $posts.ByDate.Reverse) "Heading" "h3") }}
+  {{ if gt (len $posts) 5 }}<p class="archive-link"><a href="{{ "posts/" | relURL }}">All posts</a></p>{{ end }}
+</section>
+<section id="about" class="about" aria-labelledby="about-title">
+  <p class="label">About</p>
+  <div>
+    <h2 id="about-title">Hi, I’m Matt.</h2>
+    <p>I use this site to keep track of what I learn as I build things, try ideas out and get them working again. I’ll also use it to write about experiences I want to remember.</p>
+  </div>
+</section>
+{{ end }}

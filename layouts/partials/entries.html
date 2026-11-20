@@ -1,0 +1,22 @@
+{{ $heading := .Heading }}
+{{ with .Pages }}
+  <ul class="entries">
+    {{ range . }}
+    <li class="entry">
+      {{ printf "<%s class=\"entry-title\">" $heading | safeHTML }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ printf "</%s>" $heading | safeHTML }}
+      {{ with .Description | default .Summary }}<p>{{ . | plainify }}</p>{{ end }}
+      <div class="entry-meta">
+        {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 Jan 2006" }}</time>{{ end }}
+        {{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+{{ else }}
+  <div class="empty">
+    <p><strong>No posts yet</strong></p>
+    <p>This is where I’ll share homelab write-ups, conference takeaways and personal notes.</p>
+  </div>
+{{ end }}
